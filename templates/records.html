@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}{{ config.title }}{% endblock %}
+{% block content %}
+<header class="page-header"><div><h1>{{ config.title }}</h1><p class="muted">{{ rows|length }} record{{ 's' if rows|length != 1 else '' }}{% if search %} matching “{{ search }}”{% endif %}</p></div>
+<a class="btn primary" href="{{ url_for('record_form', resource=resource) }}">+ {{ 'New / renew membership' if resource == 'memberships' else 'Add ' ~ config.singular }}</a></header>
+<section class="panel">
+<form class="search-bar" method="get">
+    <label class="search-field"><span class="sr-only">Search {{ config.title }}</span><input type="search" name="q" placeholder="Search {{ config.title|lower }}…" value="{{ search }}"></label>
+    <button class="btn secondary" type="submit">Search</button>
+    {% if search %}<a class="btn secondary" href="{{ url_for('records', resource=resource) }}">Clear</a>{% endif %}
+</form>
+{% if rows %}
+<div class="table-wrap"><table>
+    <thead><tr>{% for key, label in config.columns %}<th>{{ label }}</th>{% endfor %}<th>Actions</th></tr></thead>
+    <tbody>{% for row in rows %}<tr>
+    {% for key, label in config.columns %}
+    <td>{% if key == 'status' %}<span class="status {{ row[key]|lower }}">{{ row[key] }}</span>{% else %}{{ row[key]|display }}{% endif %}</td>
+    {% endfor %}
+    <td><div class="row-actions">
+        {% if not config.create_only %}<a href="{{ url_for('record_form', resource=resource, row_id=row.id) }}">Edit</a>{% endif %}
+        <a class="danger-text" href="{{ url_for('remove_record', resource=resource, row_id=row.id) }}">Delete</a>
+    </div></td></tr>{% endfor %}</tbody>
+</table></div>
+{% else %}<div class="empty"><h3>{{ 'No matching records' if search else 'No records yet' }}</h3><p>{{ 'Try a different search.' if search else 'Add your first ' ~ config.singular ~ ' to get started.' }}</p></div>{% endif %}
+</section>
+{% endblock %}

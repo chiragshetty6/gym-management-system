@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="login-card">
+    <div class="brand login-brand"><span class="brand-mark">MC</span><span>Muscle Creations<small>Gym management</small></span></div>
+    <h1>Welcome back</h1>
+    <p class="muted">Sign in to manage your gym.</p>
+    <form method="post" class="stack">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <label>Username<input type="text" name="username" required autocomplete="username" maxlength="60" autofocus></label>
+        <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+        <button class="btn primary full" type="submit">Sign in</button>
+    </form>
+</section>
+{% endblock %}

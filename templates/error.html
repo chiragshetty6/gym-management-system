@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Error {{ status }}{% endblock %}
+{% block content %}
+<section class="panel form-panel"><h1>Something went wrong</h1><p class="muted">Error {{ status }}</p><p>{{ message }}</p><a class="btn primary" href="{{ url_for('home') if session.get('admin_id') else url_for('login') }}">Go back to {{ 'dashboard' if session.get('admin_id') else 'sign in' }}</a></section>
+{% endblock %}

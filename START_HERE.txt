@@ -1,0 +1,29 @@
+MUSCLE PLANET - DOUBLE-CLICK LAUNCHER
+
+1. Extract this ZIP. Move run.bat and launch.py into your existing
+   gym_management folder (next to app.py). Do not replace or delete app.py.
+2. If the old Flask server is running in VS Code, stop it with Ctrl+C.
+3. Double-click run.bat.
+4. On the first launch, enter the MySQL database password for gym_app.
+   This is the database password, NOT the administrator login password.
+   Nothing appears while typing. Press Enter.
+5. Open http://127.0.0.1:5000 in Chrome. Sign in with your existing admin
+   account. Keep the launcher window open while using the app.
+
+From then on, double-click run.bat; no repeated configuration.
+
+The launcher saves the password on your own computer in
+instance/database.env. The original project's .gitignore already ignores
+instance/. Keep this folder private; do not publish or share it, including
+the Flask session secret already stored there. The password is stored as
+local plaintext, not encrypted. Use a strong, unique MySQL password.
+To change the database password, delete only instance/database.env and
+run the launcher again.
+
+No extra Python packages, no JavaScript, no tests, and no database changes.
+MySQL Server must still be running. This launcher assumes the same default
+MySQL connection (127.0.0.1, port 3306, gym_app, gym_management) used during
+the original setup. No application source code needs to be replaced.
+
+Python source syntax was checked; the Windows double-click launch and
+live MySQL connection must be verified on your computer.

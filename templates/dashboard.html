@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<header class="page-header">
+    <div><p class="eyebrow">{{ today }}</p><h1>Welcome, {{ session.username }}</h1><p class="muted">Here’s what’s happening at your gym.</p></div>
+    <a class="btn primary" href="{{ url_for('record_form', resource='members') }}">+ New member</a>
+</header>
+<div class="metrics">
+    <article class="metric"><span>Total members</span><strong>{{ stats.members }}</strong><a href="{{ url_for('records', resource='members') }}">View members</a></article>
+    <article class="metric"><span>Active memberships</span><strong>{{ stats.active }}</strong><a href="{{ url_for('records', resource='memberships', q='Active') }}">View memberships</a></article>
+    <article class="metric"><span>Revenue this month</span><strong>{{ stats.revenue|display }}</strong><a href="{{ url_for('records', resource='payments') }}">View payments</a></article>
+    <article class="metric"><span>Visits today</span><strong>{{ stats.visits }}</strong><a href="{{ url_for('record_form', resource='attendance') }}">Mark attendance</a></article>
+</div>
+<section class="panel">
+    <div class="panel-head"><div><h2>Expiring in the next 7 days</h2><p class="muted">Memberships that may need renewal.</p></div><a class="btn secondary" href="{{ url_for('record_form', resource='memberships') }}">Renew membership</a></div>
+    {% if expiring %}
+    <div class="table-wrap"><table><thead><tr><th>Member</th><th>Plan</th><th>Expiry date</th><th>Days remaining</th></tr></thead>
+    <tbody>{% for item in expiring %}<tr><td>{{ item.name }}</td><td>{{ item.plan_name }}</td><td>{{ item.end_date|display }}</td><td><span class="status upcoming">{{ item.days_left }} day{{ 's' if item.days_left != 1 else '' }}</span></td></tr>{% endfor %}</tbody></table></div>
+    {% else %}
+    <div class="empty"><h3>No memberships expiring soon</h3><p>Upcoming renewals will appear here.</p></div>
+    {% endif %}
+</section>
+<section class="panel shortcuts"><h2>Quick actions</h2><div class="action-grid">
+    <a href="{{ url_for('record_form', resource='trainers') }}">Add trainer <span>›</span></a>
+    <a href="{{ url_for('record_form', resource='plans') }}">Create plan <span>›</span></a>
+    <a href="{{ url_for('record_form', resource='memberships') }}">Start membership <span>›</span></a>
+    <a href="{{ url_for('record_form', resource='payments') }}">Record payment <span>›</span></a>
+</div></section>
+{% endblock %}
