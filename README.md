@@ -1,4 +1,4 @@
-# Muscle Planet – Gym Management System
+# Muscle Creations – Gym Management System
 
 A web application for managing gym members, trainers, memberships, payments and attendance. It includes an admin dashboard and a REST API.
 
